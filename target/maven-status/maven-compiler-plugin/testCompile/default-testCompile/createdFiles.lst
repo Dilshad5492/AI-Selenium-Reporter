@@ -1,0 +1,3 @@
+com\ai\reporter\tests\LoginTest.class
+com\ai\reporter\base\BaseTest.class
+com\ai\reporter\listeners\TestResultListener.class

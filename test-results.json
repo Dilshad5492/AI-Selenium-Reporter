@@ -1,0 +1,11 @@
+[ {
+  "duration" : 2668,
+  "className" : "com.ai.reporter.tests.LoginTest",
+  "testName" : "loginTest",
+  "status" : "PASS"
+}, {
+  "duration" : 2969,
+  "className" : "com.ai.reporter.tests.LoginTest",
+  "testName" : "loginTest1",
+  "status" : "FAIL"
+} ]

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI Test Report Assistant< Created By Dilshad Ahmad/title>
+
+<style>
+
+body {
+ font-family: Arial;
+ background: linear-gradient(120deg,#eef2f7,#d9e4f5);
+ margin: 0;
+}
+
+.container {
+
+ width: 600px;
+ margin: 60px auto;
+ background: white;
+ border-radius: 15px;
+ box-shadow: 0px 8px 30px rgba(0,0,0,0.2);
+ padding: 25px;
+
+}
+
+.header {
+
+ font-size: 26px;
+ font-weight: bold;
+ text-align: center;
+ color: #2c3e50;
+
+}
+
+.chatbox {
+
+ height: 350px;
+ overflow-y: auto;
+ border: 1px solid #eee;
+ border-radius: 10px;
+ padding: 15px;
+ margin-top: 20px;
+ background: #fafafa;
+
+}
+
+.user {
+
+ background: #4CAF50;
+ color: white;
+ padding: 10px;
+ border-radius: 10px;
+ margin: 10px 0;
+ width: fit-content;
+ margin-left: auto;
+
+}
+
+.bot {
+
+ background: #ecf0f1;
+ padding: 10px;
+ border-radius: 10px;
+ margin: 10px 0;
+ width: fit-content;
+
+}
+
+.input-area {
+
+ display: flex;
+ margin-top: 15px;
+
+}
+
+input {
+
+ flex: 1;
+ padding: 12px;
+ border-radius: 10px;
+ border: 1px solid #ccc;
+ font-size: 15px;
+
+}
+
+button {
+
+ margin-left: 10px;
+ background: #2c3e50;
+ color: white;
+ border: none;
+ padding: 12px 20px;
+ border-radius: 10px;
+ font-size: 15px;
+ cursor: pointer;
+
+}
+
+button:hover {
+
+ background: #1abc9c;
+
+}
+
+.footer {
+
+ text-align: center;
+ margin-top: 10px;
+ font-size: 12px;
+ color: gray;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+AI Selenium Test Report Assistant Created By Dilshad Ahmad
+</div>
+
+<div id="chat" class="chatbox"></div>
+
+<div class="input-area">
+
+<input id="query" placeholder="Ask something like: show failed tests">
+
+<button onclick="ask()">Ask</button>
+
+</div>
+
+<div class="footer">
+Powered by AI + Selenium + TestNG
+   Created BY Dilshad Ahmad
+</div>
+
+</div>
+
+<script>
+
+async function ask(){
+
+ let query =
+ document.getElementById("query").value;
+
+ if(query==="") return;
+
+ let chat =
+ document.getElementById("chat");
+
+ chat.innerHTML +=
+ "<div class='user'>"+query+"</div>";
+
+ let response =
+ await fetch("/ask",{
+
+ method:"POST",
+ body:query
+
+ });
+
+ let data =
+ await response.text();
+
+ chat.innerHTML +=
+ "<div class='bot'>"+data+"</div>";
+
+ chat.scrollTop =
+ chat.scrollHeight;
+
+ document.getElementById("query").value="";
+
+}
+
+</script>
+
+</body>
+
+</html>
